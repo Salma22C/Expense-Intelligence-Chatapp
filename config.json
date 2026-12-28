@@ -1,0 +1,16 @@
+{
+    "model": "gemini-3.5-flash-lite",
+    "smoke_test_model": "gemini-3.5-flash-lite",
+    "expense_currency": "EGP",
+    "pricing": {
+        "source_currency": "USD",
+        "display_currency": "EGP",
+        "unit": "per_million_tokens",
+        "paid_standard_input": 1.50,
+        "paid_standard_output": 7.50,
+        "paid_standard_cached_input": 0.075
+    },
+    "exchange_rate": {
+        "usd_to_egp": 53.9557
+    }
+}

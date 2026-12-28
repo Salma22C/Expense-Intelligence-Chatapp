@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local application data
+/data/
+/uploads/
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Development screenshots
+/tests_images/
+/tests/test 6.png
+
+# Redundant generated receipt
+/receipt_demo.png
+
+# Logs
+*.log
