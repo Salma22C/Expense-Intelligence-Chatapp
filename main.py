@@ -8,15 +8,17 @@ from datetime import date
 from uuid import uuid4
 from io import BytesIO
 
-from src.business import get_clarification_questions
-from src.views import (
-    render_clarifications,
-    render_finance_dashboard,
-)
 import streamlit as st
 
 from PIL import Image
 from dotenv import load_dotenv
+
+from src.business import get_clarification_questions
+
+from src.views import (
+    render_clarifications,
+    render_finance_dashboard,
+)
 
 from src.database import (
     initialize_database,
@@ -32,8 +34,6 @@ from src.extraction import (
     extract_expenses,
     ExtractionError,
 )
-
-from src.business import get_clarification_questions
 
 
 # Configuration
@@ -87,7 +87,9 @@ def save_receipt(uploaded_file):
         image_format = image.format
 
         if image.width * image.height > 20_000_000:
-            raise ValueError("Receipt dimensions are too large.")
+            raise ValueError(
+                "Receipt dimensions are too large."
+            )
 
         image.verify()
 
@@ -178,6 +180,7 @@ def process_submission(technician_id, job):
         OSError,
         KeyError,
     ) as exc:
+
         logging.exception(
             "Extraction failed: %s",
             type(exc).__name__,
@@ -192,6 +195,7 @@ def process_submission(technician_id, job):
         return
 
     except Exception as exc:
+
         logging.exception(
             "Unexpected extraction failure: %s",
             type(exc).__name__,
@@ -211,11 +215,13 @@ def process_submission(technician_id, job):
 
     # Extraction succeeded. Do not blindly retry
     # after starting expense persistence.
+
     st.session_state.retry_jobs.pop(
         technician_id, None
     )
 
     if not result.expenses:
+
         add_message(
             technician_id,
             "assistant",
@@ -253,22 +259,28 @@ def process_submission(technician_id, job):
                 if candidate.category
                 else "Unknown"
             )
+
+            # FIXED: Use the candidate amount,
+            # not the uninitialized display variable.
+
             amount_display = (
-                f"Amount: {amount_display}\n\n"
+                f"{candidate.amount} EGP"
                 if candidate.amount is not None
                 else "Unknown"
             )
+
             add_message(
                 technician_id,
                 "assistant",
                 f"Expense #{expense_id}\n\n"
                 f"Category: {category}\n\n"
-                f"Amount: {candidate.amount} EGP\n\n"
+                f"Amount: {amount_display}\n\n"
                 f"Status: PENDING\n\n"
                 f"{question_text}",
             )
 
         except (sqlite3.Error, ValueError):
+
             failed_count += 1
 
     add_message(
@@ -278,6 +290,7 @@ def process_submission(technician_id, job):
     )
 
     if failed_count:
+
         add_message(
             technician_id,
             "assistant",
@@ -285,6 +298,7 @@ def process_submission(technician_id, job):
             "The original submission is retained. "
             "Please review before resubmitting.",
         )
+
 
 # Page navigation
 
@@ -296,6 +310,8 @@ page = st.sidebar.radio(
 if page == "Finance Dashboard":
     render_finance_dashboard()
     st.stop()
+
+
 # Technician identification
 
 st.sidebar.header("Technician")
@@ -327,6 +343,7 @@ if technician is None:
             st.sidebar.warning("Enter your name.")
 
         else:
+
             try:
                 create_technician(
                     technician_id,
@@ -383,6 +400,7 @@ if retry_job is not None:
     if st.button("Retry extraction"):
 
         with st.spinner("Retrying extraction..."):
+
             process_submission(
                 technician_id,
                 retry_job,
@@ -418,6 +436,7 @@ if prompt is not None:
     mime_type = None
 
     try:
+
         if uploaded_file is not None:
 
             (
@@ -438,12 +457,14 @@ if prompt is not None:
         )
 
     except (OSError, ValueError, sqlite3.Error):
+
         st.error(
             "Could not save the submission. "
             "Check the receipt and try again."
         )
 
     else:
+
         message = text or "Receipt attached"
 
         add_message(
