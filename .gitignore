@@ -27,9 +27,6 @@ htmlcov/
 *.sqlite
 *.sqlite3
 
-# Development screenshots
-/tests_images/
-/tests/test 6.png
 
 # Redundant generated receipt
 /receipt_demo.png
